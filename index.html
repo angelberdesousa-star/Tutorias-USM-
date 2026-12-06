@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>USMtutor</title>
+    <title>Nexo — Tutorías USM</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -12,8 +12,15 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; }
-        .hero-gradient { background: radial-gradient(circle at top right, #1e3a8a 0%, #0f172a 60%); }
-        .active-tab { border-bottom: 3px solid #3b82f6; color: #1e3a8a; font-weight: 700; }
+        .hero-gradient {
+            background: radial-gradient(circle at top right, rgba(34, 197, 94, 0.16) 0%, rgba(14, 165, 233, 0.22) 35%, #050b18 75%);
+        }
+        .nexo-gradient-text {
+            background: linear-gradient(90deg, #38bdf8 0%, #22c55e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .active-tab { border-bottom: 3px solid #22c55e; color: #0f172a; font-weight: 700; }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(12px); }
@@ -29,21 +36,34 @@
         .animate-modal { animation: modalScale 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col selection:bg-blue-600 selection:text-white">
+<body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col selection:bg-sky-500 selection:text-white">
 
     <!-- BARRA DE NAVEGACIÓN -->
     <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center flex-wrap gap-4">
+            <!-- Si guardas tu imagen del logo como "nexo-logo.png", puedes reemplazar el <svg> por <img src="nexo-logo.png" alt="Nexo" class="h-10 w-auto rounded-lg"> -->
             <div class="flex items-center space-x-3">
-                <div class="bg-gradient-to-tr from-blue-900 to-blue-600 text-white w-11 h-11 rounded-xl flex items-center justify-center font-black text-xl shadow-md shadow-blue-900/20">USM</div>
+                <div class="bg-[#050b18] p-2 rounded-xl flex items-center justify-center shadow-md shadow-slate-900/20 border border-slate-800">
+                    <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Nexo">
+                        <defs>
+                            <linearGradient id="nexoGrad" x1="8" y1="54" x2="56" y2="10" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#0284c7"/>
+                                <stop offset="50%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#22c55e"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M14 50V18C14 14.6863 16.6863 12 20 12C22.1 12 24.05 13.1 25.15 14.9L44 46" stroke="url(#nexoGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M50 14V46C50 49.3137 47.3137 52 44 52C41.9 52 39.95 50.9 38.85 49.1L20 18" stroke="url(#nexoGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
                 <div>
-                    <h1 class="font-extrabold text-base sm:text-lg leading-tight text-slate-900 tracking-tight">USMtutor</h1>
-                    <span class="text-xs font-semibold text-blue-600 uppercase tracking-wider">Campus La Florencia</span>
+                    <h1 class="font-black text-lg sm:text-xl leading-tight text-slate-900 tracking-tight">Nexo</h1>
+                    <span class="text-xs font-semibold text-sky-600 uppercase tracking-wider">Campus La Florencia</span>
                 </div>
             </div>
 
             <div id="auth-container" class="flex items-center space-x-3">
-                <button onclick="openAuthModal()" class="bg-blue-900 hover:bg-blue-800 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md shadow-blue-900/10 flex items-center gap-2">
+                <button onclick="openAuthModal()" class="bg-[#050b18] hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md shadow-slate-900/10 flex items-center gap-2">
                     <i class="fa-brands fa-google"></i> Iniciar Sesión / Registrarse
                 </button>
             </div>
@@ -53,12 +73,14 @@
     <!-- MODO ESTUDIANTE -->
     <main id="view-student" class="flex-grow max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
         <!-- Hero Banner -->
-        <section class="hero-gradient text-white rounded-3xl p-6 sm:p-10 mb-8 shadow-2xl relative overflow-hidden border border-blue-900/50 animate-fade-in">
-            <div class="absolute -right-10 -bottom-10 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <section class="hero-gradient text-white rounded-3xl p-6 sm:p-10 mb-8 shadow-2xl relative overflow-hidden border border-slate-800 animate-fade-in">
+            <div class="absolute -right-10 -bottom-10 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
             <div class="relative z-10 max-w-2xl">
-                <span class="inline-block bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-4">Facultad de Ciencias Económicas y Sociales</span>
-                <h2 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4">Domina tus materias y asegura tus notas</h2>
-                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">Conecta con los mejores promedios de la USM. Agendar asesorías presenciales en el campus o virtuales nunca fue tan fácil.</p>
+                <span class="inline-block bg-sky-500/15 text-sky-300 border border-sky-400/30 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-widest mb-4">Facultad de Ciencias Económicas y Sociales</span>
+                <h2 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-4">
+                    Domina tus materias y <span class="nexo-gradient-text">asegura tus notas</span>
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8">Conecta con los mejores promedios de la USM en <strong class="text-white">Nexo</strong>. Agenda asesorías presenciales en el campus o virtuales explicadas como tú hablas.</p>
                 
                 <div class="bg-white p-2.5 rounded-2xl shadow-xl flex flex-col sm:flex-row gap-2.5 text-slate-800">
                     <div class="flex-1 flex items-center px-4 bg-slate-50 rounded-xl border border-slate-200">
@@ -71,6 +93,13 @@
                         <option value="Online">💻 Online (Meet)</option>
                     </select>
                 </div>
+
+                <!-- Nueva idea: filtro rápido por tutores mejor valorados -->
+                <div class="mt-4 flex flex-wrap items-center gap-3 text-xs">
+                    <button type="button" id="top-rated-toggle" onclick="toggleTopRatedFilter()" class="px-3.5 py-1.5 rounded-full border border-slate-700 bg-slate-900/70 hover:bg-slate-800 text-slate-200 font-semibold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-award text-emerald-400"></i> Solo tutores con reseñas (4.8+ ⭐)
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -78,7 +107,7 @@
         <section class="mb-8 animate-fade-in">
             <h3 class="text-xs font-extrabold text-slate-400 uppercase tracking-widest mb-3">Categorías Académicas Destacadas</h3>
             <div id="dynamic-categories" class="flex flex-wrap gap-2.5">
-                <button onclick="setCategoryFilter('all', event)" class="cat-btn active bg-blue-900 text-white px-5 py-2 rounded-xl text-xs font-bold shadow-sm transition">Todas</button>
+                <button onclick="setCategoryFilter('all', event)" class="cat-btn active bg-[#050b18] text-white px-5 py-2 rounded-xl text-xs font-bold shadow-sm transition">Todas</button>
             </div>
         </section>
 
@@ -86,7 +115,7 @@
         <section class="mb-12">
             <div class="flex justify-between items-center mb-6">
                 <h3 class="text-xl font-extrabold text-slate-900">Expertos Disponibles</h3>
-                <span id="tutor-count" class="text-xs bg-blue-50 text-blue-700 border border-blue-200 font-bold px-3 py-1.5 rounded-xl">Cargando tutores...</span>
+                <span id="tutor-count" class="text-xs bg-sky-50 text-sky-700 border border-sky-200 font-bold px-3 py-1.5 rounded-xl">Cargando tutores...</span>
             </div>
             <div id="tutors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
         </section>
@@ -94,10 +123,10 @@
         <!-- Mis Citas Agendadas -->
         <section class="mt-12 bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200/80 animate-fade-in">
             <div class="flex items-center space-x-3 mb-6">
-                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold"><i class="fa-solid fa-calendar-check text-lg"></i></div>
+                <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold"><i class="fa-solid fa-calendar-check text-lg"></i></div>
                 <div>
                     <h3 class="text-lg font-extrabold text-slate-900">Mis Citas Agendadas y Calificaciones</h3>
-                    <p class="text-xs text-slate-500">Historial y estado de tus asesorías solicitadas</p>
+                    <p class="text-xs text-slate-500">Historial y estado de tus asesorías solicitadas en Nexo</p>
                 </div>
             </div>
             <div id="student-appointments">
@@ -128,7 +157,7 @@
                     <div><div class="text-xs text-slate-400 font-extrabold uppercase tracking-wider">Confirmadas</div><div id="stat-confirmed" class="text-3xl font-black text-slate-900 mt-1">0</div></div>
                 </div>
                 <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-sm flex items-center">
-                    <div class="bg-blue-50 text-blue-600 w-12 h-12 rounded-2xl flex items-center justify-center mr-4 shadow-sm"><i class="fa-solid fa-dollar-sign text-xl"></i></div>
+                    <div class="bg-sky-50 text-sky-600 w-12 h-12 rounded-2xl flex items-center justify-center mr-4 shadow-sm"><i class="fa-solid fa-dollar-sign text-xl"></i></div>
                     <div><div class="text-xs text-slate-400 font-extrabold uppercase tracking-wider">Ganancias Est.</div><div id="stat-earnings" class="text-3xl font-black text-slate-900 mt-1">$0.00</div></div>
                 </div>
             </div>
@@ -145,7 +174,7 @@
         <div id="tutor-content-register" class="hidden animate-fade-in">
             <div class="mb-6">
                 <h3 class="text-2xl font-black text-slate-900">Configura tu Perfil Profesional</h3>
-                <p class="text-xs text-slate-500">Actualiza tu información y observa en tiempo real cómo la verán los estudiantes.</p>
+                <p class="text-xs text-slate-500">Actualiza tu información y observa en tiempo real cómo la verán los estudiantes en Nexo.</p>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -154,12 +183,12 @@
                     <form id="tutor-register-form" onsubmit="handleTutorRegister(event)" class="space-y-5">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nombre Completo</label>
-                            <input type="text" required id="reg-name" oninput="updateLivePreview()" placeholder="Ej. Carlos Mendoza" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600 focus:bg-white transition">
+                            <input type="text" required id="reg-name" oninput="updateLivePreview()" placeholder="Ej. Carlos Mendoza" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500 focus:bg-white transition">
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Asignatura</label>
-                                <input type="text" required id="reg-subject" list="subjects-list" oninput="updateLivePreview()" placeholder="Ej. Contabilidad II" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600 focus:bg-white transition">
+                                <input type="text" required id="reg-subject" list="subjects-list" oninput="updateLivePreview()" placeholder="Ej. Contabilidad II" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500 focus:bg-white transition">
                                 <datalist id="subjects-list">
                                     <option value="Contabilidad II">
                                     <option value="Matemática III">
@@ -175,17 +204,17 @@
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Semestre / Carrera</label>
-                                <input type="text" required id="reg-semester" oninput="updateLivePreview()" placeholder="Ej. 8vo Semestre" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600 focus:bg-white transition">
+                                <input type="text" required id="reg-semester" oninput="updateLivePreview()" placeholder="Ej. 8vo Semestre" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500 focus:bg-white transition">
                             </div>
                         </div>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Tarifa por Hora ($)</label>
-                                <input type="number" required id="reg-price" min="1" step="0.5" oninput="updateLivePreview()" placeholder="10" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600 focus:bg-white transition">
+                                <input type="number" required id="reg-price" min="1" step="0.5" oninput="updateLivePreview()" placeholder="10" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500 focus:bg-white transition">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Modalidad</label>
-                                <select id="reg-modality" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600 focus:bg-white transition">
+                                <select id="reg-modality" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500 focus:bg-white transition">
                                     <option value="Presencial y Online">Presencial y Online</option>
                                     <option value="Presencial">Solo Presencial</option>
                                 </select>
@@ -194,38 +223,36 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Días Disponibles (Rango)</label>
-                                <input type="text" required id="reg-days" oninput="updateLivePreview()" placeholder="Ej. Lunes - Viernes" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600 focus:bg-white transition">
+                                <input type="text" required id="reg-days" oninput="updateLivePreview()" placeholder="Ej. Lunes - Viernes" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500 focus:bg-white transition">
                             </div>
                             <div>
                                 <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Franja Horaria</label>
-                                <input type="text" required id="reg-hours" oninput="updateLivePreview()" placeholder="Ej. 9am - 5pm" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600 focus:bg-white transition">
+                                <input type="text" required id="reg-hours" oninput="updateLivePreview()" placeholder="Ej. 9am - 5pm" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500 focus:bg-white transition">
                             </div>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Biografía o Metodología</label>
-                            <textarea id="reg-bio" rows="3" oninput="updateLivePreview()" placeholder="Explica tu experiencia..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600 focus:bg-white transition"></textarea>
+                            <textarea id="reg-bio" rows="3" oninput="updateLivePreview()" placeholder="Explica tu experiencia..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500 focus:bg-white transition"></textarea>
                         </div>
-                        <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg shadow-blue-900/20">Guardar Cambios de Perfil</button>
+                        <button type="submit" class="w-full bg-[#050b18] hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg shadow-slate-900/20">Guardar Cambios de Perfil</button>
                     </form>
                 </div>
 
                 <!-- Columna Derecha: Vista Previa en Vivo -->
                 <div class="lg:col-span-5 sticky top-24">
                     <div class="flex items-center justify-between mb-3">
-                        <span class="text-xs font-extrabold uppercase tracking-widest text-blue-600 flex items-center gap-1.5"><i class="fa-solid fa-eye"></i> Así lo ven los estudiantes</span>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-sky-600 flex items-center gap-1.5"><i class="fa-solid fa-eye"></i> Así lo ven los estudiantes</span>
                         <span class="text-[10px] bg-slate-200 text-slate-700 font-bold px-2.5 py-0.5 rounded-full">En tiempo real</span>
                     </div>
 
-                    <!-- Input oculto para subir y comprimir la foto -->
                     <input type="file" id="upload-avatar-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
 
-                    <!-- Tarjeta de Vista Previa -->
-                    <div class="bg-white rounded-3xl border-2 border-blue-900/20 shadow-xl overflow-hidden flex flex-col justify-between">
+                    <div class="bg-white rounded-3xl border-2 border-slate-900/15 shadow-xl overflow-hidden flex flex-col justify-between">
                         <div class="p-6">
                             <div class="flex items-start justify-between mb-5">
                                 <div class="flex items-center space-x-3.5">
                                     <div class="relative group cursor-pointer" onclick="triggerImageUpload()" title="Haz clic para cambiar tu foto de perfil">
-                                        <img id="preview-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300" alt="Avatar" class="w-16 h-16 rounded-2xl object-cover border-2 border-blue-900 shadow-md group-hover:opacity-85 transition">
+                                        <img id="preview-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=300" alt="Avatar" class="w-16 h-16 rounded-2xl object-cover border-2 border-[#050b18] shadow-md group-hover:opacity-85 transition">
                                         <div class="absolute inset-0 bg-slate-900/40 rounded-2xl flex items-center justify-center opacity-0 group-hover:opacity-100 transition">
                                             <i class="fa-solid fa-camera text-white text-sm"></i>
                                         </div>
@@ -239,24 +266,22 @@
                                         </div>
                                     </div>
                                 </div>
-                                <span id="preview-price" class="bg-blue-50 text-blue-900 font-black text-sm px-3 py-1.5 rounded-xl border border-blue-100">$10/h</span>
+                                <span id="preview-price" class="bg-sky-50 text-sky-900 font-black text-sm px-3 py-1.5 rounded-xl border border-sky-100">$10/h</span>
                             </div>
                             <div class="space-y-3">
-                                <span id="preview-subject" class="inline-block bg-blue-100/80 text-blue-900 text-xs font-bold px-3 py-1 rounded-xl">Asignatura</span>
+                                <span id="preview-subject" class="inline-block bg-sky-100/80 text-sky-900 text-xs font-bold px-3 py-1 rounded-xl">Asignatura</span>
                                 <div class="text-xs text-emerald-700 font-semibold bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-100 flex items-center gap-2">
                                     <i class="fa-regular fa-clock"></i> <span id="preview-schedule">Días: Horario</span>
                                 </div>
                                 <p id="preview-bio" class="text-xs text-slate-600 line-clamp-3 leading-relaxed">Aquí aparecerá tu biografía o metodología de enseñanza explicada para los alumnos...</p>
                             </div>
 
-                            <!-- SECCIÓN NUEVA: Historial de reseñas visibles para el tutor en su vista previa -->
                             <div class="mt-5 pt-4 border-t border-slate-100">
                                 <span class="text-[11px] font-extrabold text-slate-400 uppercase tracking-wider block mb-2.5"><i class="fa-solid fa-comments mr-1"></i> Opiniones de Estudiantes (<span id="preview-reviews-count">0</span>)</span>
                                 <div id="preview-reviews-list" class="space-y-2 max-h-40 overflow-y-auto pr-1">
                                     <p class="text-xs text-slate-400 italic">Aún no hay reseñas registradas.</p>
                                 </div>
                             </div>
-
                         </div>
                         <div class="p-5 bg-slate-50/80 border-t border-slate-100">
                             <button disabled class="w-full bg-slate-200 text-slate-400 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 cursor-not-allowed">
@@ -275,10 +300,10 @@
             <button onclick="closeBookingModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
             
             <div class="flex items-center space-x-4 mb-6 pb-6 border-b border-slate-100">
-                <img id="modal-tutor-img" src="" class="w-14 h-14 rounded-2xl object-cover border-2 border-blue-900 shadow-sm">
+                <img id="modal-tutor-img" src="" class="w-14 h-14 rounded-2xl object-cover border-2 border-[#050b18] shadow-sm">
                 <div>
                     <h3 id="modal-tutor-name" class="font-bold text-lg text-slate-900 leading-tight"></h3>
-                    <span id="modal-tutor-subject" class="inline-block text-xs bg-blue-50 text-blue-700 font-bold px-2.5 py-0.5 rounded-lg mt-1"></span>
+                    <span id="modal-tutor-subject" class="inline-block text-xs bg-sky-50 text-sky-700 font-bold px-2.5 py-0.5 rounded-lg mt-1"></span>
                     <div id="modal-tutor-availability" class="text-xs text-emerald-600 font-semibold mt-1"><i class="fa-regular fa-clock mr-1"></i><span></span></div>
                 </div>
             </div>
@@ -289,23 +314,23 @@
                 <div class="grid grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Fecha</label>
-                        <input type="date" required id="book-date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600">
+                        <input type="date" required id="book-date" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Hora</label>
-                        <input type="time" required id="book-time" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600">
+                        <input type="time" required id="book-time" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500">
                     </div>
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Modalidad</label>
-                    <select id="book-modality" onchange="toggleLocationField()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600">
+                    <select id="book-modality" onchange="toggleLocationField()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500">
                         <option value="Presencial">Presencial (Campus USM)</option>
                         <option value="Online">Online (Google Meet / Classroom)</option>
                     </select>
                 </div>
                 <div id="location-container">
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Punto de Encuentro</label>
-                    <select id="book-location" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600">
+                    <select id="book-location" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500">
                         <option value="Biblioteca Central FACES">Biblioteca Central FACES</option>
                         <option value="Mesas de Estudio (Piso 2)">Mesas de Estudio (Piso 2)</option>
                         <option value="Feria / Cafetería Principal">Feria / Cafetería Principal</option>
@@ -313,21 +338,21 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Tu Nombre Completo</label>
-                    <input type="text" required id="book-student-name" placeholder="Ej. María Pérez" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-blue-600">
+                    <input type="text" required id="book-student-name" placeholder="Ej. María Pérez" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-medium focus:outline-none focus:border-sky-500">
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Método de Pago Preferido</label>
                     <div class="grid grid-cols-3 gap-2 text-xs font-bold">
-                        <label class="border-2 border-blue-900 bg-blue-50/50 rounded-xl p-3 flex flex-col items-center cursor-pointer"><input type="radio" name="payment" value="Pago Móvil" checked class="mb-1.5"><span>Pago Móvil</span></label>
+                        <label class="border-2 border-[#050b18] bg-sky-50/50 rounded-xl p-3 flex flex-col items-center cursor-pointer"><input type="radio" name="payment" value="Pago Móvil" checked class="mb-1.5"><span>Pago Móvil</span></label>
                         <label class="border-2 border-slate-200 rounded-xl p-3 flex flex-col items-center cursor-pointer hover:border-slate-300"><input type="radio" name="payment" value="Zelle" class="mb-1.5"><span>Zelle</span></label>
                         <label class="border-2 border-slate-200 rounded-xl p-3 flex flex-col items-center cursor-pointer hover:border-slate-300"><input type="radio" name="payment" value="Efectivo ($)" class="mb-1.5"><span>Efectivo ($)</span></label>
                     </div>
                 </div>
                 <div class="bg-slate-50 p-4 rounded-2xl flex justify-between items-center text-sm border border-slate-200/80">
                     <span class="text-slate-600 font-semibold">Total a cancelar:</span>
-                    <span id="modal-total-price" class="font-black text-blue-900 text-xl">$0.00</span>
+                    <span id="modal-total-price" class="font-black text-[#050b18] text-xl">$0.00</span>
                 </div>
-                <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-blue-900/20 text-sm">Confirmar y Enviar Solicitud</button>
+                <button type="submit" class="w-full bg-[#050b18] hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl transition shadow-lg shadow-slate-900/20 text-sm">Confirmar y Enviar Solicitud</button>
             </form>
         </div>
     </div>
@@ -347,8 +372,8 @@
             </div>
             <form onsubmit="sendMessage(event)" class="mt-4 flex gap-2">
                 <input type="hidden" id="chat-appointment-id">
-                <input type="text" id="chat-input" required placeholder="Escribe un mensaje..." class="flex-grow bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-600">
-                <button type="submit" class="bg-blue-900 text-white px-5 py-3 rounded-xl text-sm font-bold hover:bg-blue-800 transition shadow-md shadow-blue-900/10"><i class="fa-solid fa-paper-plane"></i></button>
+                <input type="text" id="chat-input" required placeholder="Escribe un mensaje..." class="flex-grow bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500">
+                <button type="submit" class="bg-[#050b18] text-white px-5 py-3 rounded-xl text-sm font-bold hover:bg-slate-800 transition shadow-md shadow-slate-900/10"><i class="fa-solid fa-paper-plane"></i></button>
             </form>
         </div>
     </div>
@@ -365,7 +390,7 @@
                 <input type="hidden" id="review-tutor-id">
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Calificación (Estrellas)</label>
-                    <select id="review-rating" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold focus:outline-none focus:border-blue-600">
+                    <select id="review-rating" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm font-semibold focus:outline-none focus:border-sky-500">
                         <option value="5">⭐⭐⭐⭐⭐ (5 - Excelente)</option>
                         <option value="4">⭐⭐⭐⭐ (4 - Muy bueno)</option>
                         <option value="3">⭐⭐⭐ (3 - Bueno)</option>
@@ -375,9 +400,9 @@
                 </div>
                 <div>
                     <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Comentario / Reseña Escrita</label>
-                    <textarea id="review-comment" required rows="3" placeholder="¿Qué tal te pareció la explicación del tutor?" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-blue-600"></textarea>
+                    <textarea id="review-comment" required rows="3" placeholder="¿Qué tal te pareció la explicación del tutor?" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-sky-500"></textarea>
                 </div>
-                <button type="submit" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg shadow-blue-900/20">Enviar Calificación</button>
+                <button type="submit" class="w-full bg-[#050b18] hover:bg-slate-800 text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg shadow-slate-900/20">Enviar Calificación</button>
             </form>
         </div>
     </div>
@@ -387,15 +412,15 @@
         <div class="bg-white rounded-3xl max-w-md w-full p-8 shadow-2xl relative animate-modal">
             <button onclick="closeAuthModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
             <div class="text-center mb-8">
-                <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl font-bold shadow-sm"><i class="fa-solid fa-graduation-cap"></i></div>
-                <h3 class="text-2xl font-black text-slate-900 tracking-tight">Acceso a USMtutor</h3>
+                <div class="w-14 h-14 bg-sky-50 text-sky-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl font-bold shadow-sm"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h3 class="text-2xl font-black text-slate-900 tracking-tight">Acceso a Nexo</h3>
                 <p class="text-sm text-slate-500 mt-1">Selecciona tu perfil universitario para continuar</p>
             </div>
             
             <div class="mb-8">
-                <label class="block text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-3 text-center">¿Cuál es tu rol en la plataforma?</label>
+                <label class="block text-xs font-extrabold uppercase tracking-widest text-slate-400 mb-3 text-center">¿Cuál es tu rol en Nexo?</label>
                 <div class="grid grid-cols-2 gap-3">
-                    <button type="button" id="role-student" onclick="setRole('estudiante')" class="py-4 px-4 rounded-2xl border-2 font-extrabold text-sm transition border-blue-900 bg-blue-50 text-blue-900 shadow-sm">
+                    <button type="button" id="role-student" onclick="setRole('estudiante')" class="py-4 px-4 rounded-2xl border-2 font-extrabold text-sm transition border-[#050b18] bg-sky-50 text-[#050b18] shadow-sm">
                         <i class="fa-solid fa-user-graduate block text-lg mb-1"></i> Estudiante
                     </button>
                     <button type="button" id="role-tutor" onclick="setRole('tutor')" class="py-4 px-4 rounded-2xl border-2 font-extrabold text-sm transition border-slate-200 text-slate-500 hover:border-slate-300">
@@ -417,14 +442,13 @@
             <button onclick="closeAdminModal()" class="absolute top-6 right-6 text-slate-400 hover:text-slate-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
             
             <div class="flex items-center gap-3 mb-6">
-                <div class="w-12 h-12 bg-blue-900 text-white rounded-2xl flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-shield-halved"></i></div>
+                <div class="w-12 h-12 bg-[#050b18] text-white rounded-2xl flex items-center justify-center font-bold text-lg"><i class="fa-solid fa-shield-halved"></i></div>
                 <div>
-                    <h3 class="text-xl font-black text-slate-900">Panel de Control Admin</h3>
+                    <h3 class="text-xl font-black text-slate-900">Panel de Control Admin — Nexo</h3>
                     <p class="text-xs text-slate-500">Métricas exclusivas y registros de usuarios</p>
                 </div>
             </div>
 
-            <!-- Resumen de Métricas -->
             <div class="grid grid-cols-3 gap-3 mb-6">
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 shadow-sm text-center">
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Total Registrados</span>
@@ -432,7 +456,7 @@
                 </div>
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 shadow-sm text-center">
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Estudiantes</span>
-                    <span id="metric-total-students" class="text-2xl font-black text-indigo-600">0</span>
+                    <span id="metric-total-students" class="text-2xl font-black text-sky-600">0</span>
                 </div>
                 <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 shadow-sm text-center">
                     <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-1">Tutores Activos</span>
@@ -440,7 +464,6 @@
                 </div>
             </div>
 
-            <!-- Pestañas para Ver Estudiantes y Tutores -->
             <div class="flex border-b border-slate-200 mb-4">
                 <button id="admin-tab-students" onclick="switchAdminTab('students')" class="flex-1 py-2.5 font-bold text-xs active-tab transition flex items-center justify-center gap-2">
                     <i class="fa-solid fa-user-graduate"></i> Estudiantes (<span id="admin-count-students">0</span>)
@@ -450,7 +473,6 @@
                 </button>
             </div>
 
-            <!-- Listado de Usuarios Registrados -->
             <div class="flex-grow overflow-y-auto pr-1">
                 <div id="admin-list-students" class="space-y-3">
                     <p class="text-center text-xs text-slate-400 py-6 font-medium">Cargando lista de estudiantes...</p>
@@ -463,8 +485,8 @@
     </div>
 
     <!-- FOOTER CON ACCESO SECRETO ADMIN -->
-    <footer class="bg-slate-900 text-slate-400 py-8 mt-16 border-t border-slate-800 text-center text-xs font-medium">
-        <p>© 2026 USMtutor - Universidad Santa María (Sede La Florencia)</p>
+    <footer class="bg-[#050b18] text-slate-400 py-8 mt-16 border-t border-slate-800 text-center text-xs font-medium">
+        <p>© 2026 <strong class="text-white">Nexo</strong> — Apoyo Académico USM (Sede La Florencia)</p>
         <button onclick="promptAdminAccess()" class="mt-2 text-slate-600 hover:text-slate-400 transition text-[10px] tracking-widest uppercase">Admin Panel</button>
     </footer>
 
@@ -473,10 +495,11 @@
         let tutors = [];
         let appointments = [];
         let activeCategory = 'all';
+        let onlyTopRated = false;
         let currentUserRole = null;
         let activeChatUnsubscribe = null;
         let currentCustomAvatar = '';
-        let myTutorReviews = []; // Almacena las reseñas del tutor actual
+        let myTutorReviews = [];
 
         const bannedWords = [
             "puta", "puto", "mierda", "coño", "marico", "marica", "idiota", "estupido", "estúpido", 
@@ -497,6 +520,17 @@
             const dateInput = document.getElementById('book-date');
             if(dateInput) dateInput.min = new Date().toISOString().split('T')[0];
         });
+
+        function toggleTopRatedFilter() {
+            onlyTopRated = !onlyTopRated;
+            const btn = document.getElementById('top-rated-toggle');
+            if (onlyTopRated) {
+                btn.className = "px-3.5 py-1.5 rounded-full border border-emerald-400 bg-emerald-500/20 text-emerald-200 font-bold transition flex items-center gap-1.5";
+            } else {
+                btn.className = "px-3.5 py-1.5 rounded-full border border-slate-700 bg-slate-900/70 hover:bg-slate-800 text-slate-200 font-semibold transition flex items-center gap-1.5";
+            }
+            renderTutors();
+        }
 
         function triggerImageUpload() {
             document.getElementById('upload-avatar-input').click();
@@ -561,12 +595,11 @@
                 if (currentUser && currentUser.photoURL) {
                     currentCustomAvatar = currentUser.photoURL;
                 } else {
-                    currentCustomAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=1e3a8a&color=fff&bold=true`;
+                    currentCustomAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=050b18&color=fff&bold=true`;
                 }
             }
             document.getElementById('preview-img').src = currentCustomAvatar;
 
-            // Actualizar la lista de opiniones en la vista previa del tutor
             renderPreviewReviews();
         }
 
@@ -666,7 +699,8 @@
                 const matchesSearch = (t.name && t.name.toLowerCase().includes(searchVal)) || (t.subject && t.subject.toLowerCase().includes(searchVal));
                 const matchesModality = modalityVal === 'all' || (t.modality && t.modality.includes(modalityVal));
                 const matchesCategory = activeCategory === 'all' || (t.subject && t.subject.toLowerCase() === activeCategory.toLowerCase());
-                return matchesSearch && matchesModality && matchesCategory;
+                const matchesTopRated = !onlyTopRated || ((t.reviews || 0) > 0 && (t.rating || 0) >= 4.8);
+                return matchesSearch && matchesModality && matchesCategory && matchesTopRated;
             });
 
             document.getElementById('tutor-count').innerText = `${filtered.length} tutor${filtered.length === 1 ? '' : 'es'} disponibles`;
@@ -678,13 +712,13 @@
 
             grid.innerHTML = filtered.map((t, index) => {
                 const hasReviews = t.reviews && t.reviews > 0;
+                const isFeatured = hasReviews && (t.rating || 0) >= 4.8;
                 const ratingDisplay = hasReviews
                     ? `<div class="text-xs text-amber-500 font-extrabold mt-1 flex items-center gap-1"><i class="fa-solid fa-star"></i> ${t.rating || 5.0} <span class="text-slate-400 font-medium">(${t.reviews} ${t.reviews === 1 ? 'reseña' : 'reseñas'})</span></div>`
                     : `<div class="flex items-center gap-1.5 text-slate-400 text-xs font-semibold mt-1"><div class="flex text-slate-300 gap-0.5"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div><span>Sin reseñas aún</span></div>`;
 
-                const tutorImg = t.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1e3a8a&color=fff&bold=true`;
+                const tutorImg = t.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=050b18&color=fff&bold=true`;
 
-                // Renderizar también las reseñas debajo en la tarjeta pública si existen
                 const tutorReviewsList = t.reviewsList || [];
                 const reviewsHtml = tutorReviewsList.length > 0 ? `
                     <div class="mt-4 pt-3 border-t border-slate-100 space-y-2">
@@ -706,17 +740,20 @@
                         <div class="p-6">
                             <div class="flex items-start justify-between mb-5">
                                 <div class="flex items-center space-x-3.5">
-                                    <img src="${tutorImg}" alt="${t.name}" class="w-16 h-16 rounded-2xl object-cover border-2 border-blue-900 shadow-md group-hover:scale-105 transition">
+                                    <img src="${tutorImg}" alt="${t.name}" class="w-16 h-16 rounded-2xl object-cover border-2 border-[#050b18] shadow-md group-hover:scale-105 transition">
                                     <div>
                                         <h4 class="font-extrabold text-slate-900 text-base leading-tight">${t.name}</h4>
                                         <span class="text-xs font-medium text-slate-500">${t.semester || 'Tutor USM'}</span>
                                         ${ratingDisplay}
                                     </div>
                                 </div>
-                                <span class="bg-blue-50 text-blue-900 font-black text-sm px-3 py-1.5 rounded-xl border border-blue-100">$${t.price || 10}/h</span>
+                                <span class="bg-sky-50 text-sky-900 font-black text-sm px-3 py-1.5 rounded-xl border border-sky-100">$${t.price || 10}/h</span>
                             </div>
                             <div class="space-y-3">
-                                <span class="inline-block bg-blue-100/80 text-blue-900 text-xs font-bold px-3 py-1 rounded-xl">${t.subject}</span>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span class="inline-block bg-sky-100/80 text-sky-900 text-xs font-bold px-3 py-1 rounded-xl">${t.subject}</span>
+                                    ${isFeatured ? `<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-2.5 py-1 rounded-xl"><i class="fa-solid fa-award"></i> Destacado</span>` : ''}
+                                </div>
                                 <div class="text-xs text-emerald-700 font-semibold bg-emerald-50 px-3 py-2 rounded-xl border border-emerald-100 flex items-center gap-2">
                                     <i class="fa-regular fa-clock"></i> <span>${t.days || 'Consultar'}: ${t.hours || 'Horario flexible'}</span>
                                 </div>
@@ -727,7 +764,7 @@
                         <div class="p-5 bg-slate-50/80 border-t border-slate-100">
                             ${currentUserRole === 'tutor' ? 
                                 `<span class="block text-center text-xs text-slate-400 font-semibold py-2">Vista de Tutor (Solo lectura)</span>` : 
-                                `<button onclick="openBookingModal('${t.id}')" class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl text-xs transition-all shadow-md shadow-blue-900/10 flex items-center justify-center gap-2">
+                                `<button onclick="openBookingModal('${t.id}')" class="w-full bg-[#050b18] hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs transition-all shadow-md shadow-slate-900/10 flex items-center justify-center gap-2">
                                     <i class="fa-solid fa-calendar-plus"></i> Agendar Tutoría
                                 </button>`
                             }
@@ -745,11 +782,11 @@
 
             const subjects = [...new Set(tutors.map(t => t.subject).filter(Boolean))];
 
-            let html = `<button onclick="setCategoryFilter('all', event)" class="cat-btn ${activeCategory === 'all' ? 'active bg-blue-900 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:border-blue-500 hover:text-blue-900'} px-5 py-2 rounded-xl text-xs font-bold shadow-sm transition">Todas</button>`;
+            let html = `<button onclick="setCategoryFilter('all', event)" class="cat-btn ${activeCategory === 'all' ? 'active bg-[#050b18] text-white' : 'bg-white border border-slate-200 text-slate-700 hover:border-sky-500 hover:text-sky-900'} px-5 py-2 rounded-xl text-xs font-bold shadow-sm transition">Todas</button>`;
 
             subjects.forEach(subj => {
                 const isActive = activeCategory === subj;
-                html += `<button onclick="setCategoryFilter('${subj}', event)" class="cat-btn ${isActive ? 'active bg-blue-900 text-white' : 'bg-white border border-slate-200 text-slate-700 hover:border-blue-500 hover:text-blue-900'} px-5 py-2 rounded-xl text-xs font-bold shadow-sm transition">${subj}</button>`;
+                html += `<button onclick="setCategoryFilter('${subj}', event)" class="cat-btn ${isActive ? 'active bg-[#050b18] text-white' : 'bg-white border border-slate-200 text-slate-700 hover:border-sky-500 hover:text-sky-900'} px-5 py-2 rounded-xl text-xs font-bold shadow-sm transition">${subj}</button>`;
             });
 
             container.innerHTML = html;
@@ -758,10 +795,10 @@
         function setCategoryFilter(cat, e) {
             activeCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => {
-                btn.className = "cat-btn bg-white border border-slate-200 text-slate-700 px-5 py-2 rounded-xl text-xs font-bold hover:border-blue-500 hover:text-blue-900 transition shadow-sm";
+                btn.className = "cat-btn bg-white border border-slate-200 text-slate-700 px-5 py-2 rounded-xl text-xs font-bold hover:border-sky-500 hover:text-sky-900 transition shadow-sm";
             });
             if(e && e.currentTarget) {
-                e.currentTarget.className = "cat-btn active bg-blue-900 text-white px-5 py-2 rounded-xl text-xs font-bold shadow-sm transition";
+                e.currentTarget.className = "cat-btn active bg-[#050b18] text-white px-5 py-2 rounded-xl text-xs font-bold shadow-sm transition";
             }
             renderTutors();
         }
@@ -777,7 +814,7 @@
             document.getElementById('modal-tutor-uid').value = tutor.uid || tutor.id;
             document.getElementById('modal-tutor-name').innerText = tutor.name;
             document.getElementById('modal-tutor-subject').innerText = tutor.subject;
-            document.getElementById('modal-tutor-img').src = tutor.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(tutor.name)}&background=1e3a8a&color=fff&bold=true`;
+            document.getElementById('modal-tutor-img').src = tutor.image || `https://ui-avatars.com/api/?name=${encodeURIComponent(tutor.name)}&background=050b18&color=fff&bold=true`;
             document.getElementById('modal-tutor-availability').querySelector('span').innerText = `${tutor.days || 'Días a convenir'} (${tutor.hours || 'Horarios a convenir'})`;
             document.getElementById('modal-total-price').innerText = `$${tutor.price || 10}.00`;
             document.getElementById('booking-modal').classList.remove('hidden');
@@ -813,7 +850,7 @@
             container.innerHTML = messages.map(m => `
                 <div class="flex flex-col animate-fade-in">
                     <span class="text-[10px] font-bold text-slate-400">${m.sender} <span class="text-[9px] font-normal">${m.time || ''}</span></span>
-                    <div class="bg-blue-600 text-white text-xs p-3 rounded-2xl max-w-[85%] mt-1 shadow-sm leading-relaxed">${m.text}</div>
+                    <div class="bg-[#050b18] text-white text-xs p-3 rounded-2xl max-w-[85%] mt-1 shadow-sm leading-relaxed">${m.text}</div>
                 </div>
             `).join('');
             container.scrollTop = container.scrollHeight;
@@ -849,9 +886,9 @@
                         ${a.review ? `<div class="text-xs text-amber-600 font-bold mt-1.5 flex items-center gap-1"><i class="fa-solid fa-star"></i> Calificación: ${a.review.rating}/5 - "${a.review.comment}"</div>` : ''}
                     </div>
                     <div class="flex items-center gap-2.5 flex-wrap">
-                        <span class="font-black text-blue-900 text-base">$${a.price}.00</span>
-                        <button onclick="openChatModal('${a.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm"><i class="fa-solid fa-comments mr-1.5"></i> Chat</button>
-                        ${a.status === 'Confirmada' && !a.review ? `<button onclick="openReviewModal('${a.id}', '${a.tutorId}', '${a.tutorName}')" class="bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm">Calificar</button>` : ''}
+                        <span class="font-black text-[#050b18] text-base">$${a.price}.00</span>
+                        <button onclick="openChatModal('${a.id}')" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm"><i class="fa-solid fa-comments mr-1.5"></i> Chat</button>
+                        ${a.status === 'Confirmada' && !a.review ? `<button onclick="openReviewModal('${a.id}', '${a.tutorId}', '${a.tutorName}')" class="bg-[#050b18] hover:bg-slate-800 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm">Calificar</button>` : ''}
                     </div>
                 </div>
             `).join('')}</div>`;
@@ -876,12 +913,12 @@
                     <div class="space-y-1">
                         <div class="flex items-center gap-2">
                             <span class="font-extrabold text-slate-900 text-sm">${a.studentName}</span>
-                            <span class="text-xs bg-blue-50 text-blue-800 font-bold px-2.5 py-0.5 rounded-lg border border-blue-100">${a.subject}</span>
+                            <span class="text-xs bg-sky-50 text-sky-800 font-bold px-2.5 py-0.5 rounded-lg border border-sky-100">${a.subject}</span>
                         </div>
                         <div class="text-xs text-slate-500 font-medium">📅 ${a.date} a las ${a.time} - 🌐 ${a.modality} (${a.location || 'Online'})</div>
                     </div>
                     <div class="flex gap-2.5 items-center flex-wrap">
-                        <button onclick="openChatModal('${a.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm"><i class="fa-solid fa-comments mr-1.5"></i> Chat</button>
+                        <button onclick="openChatModal('${a.id}')" class="bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm"><i class="fa-solid fa-comments mr-1.5"></i> Chat</button>
                         ${a.status === 'Pendiente' ? `
                             <button onclick="updateAppointmentStatus('${a.id}', 'Confirmada')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm">Aceptar</button>
                             <button onclick="updateAppointmentStatus('${a.id}', 'Rechazada')" class="bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold px-4 py-2 rounded-xl transition shadow-sm">Rechazar</button>
@@ -941,7 +978,7 @@
                                 <span class="text-[10px] text-slate-500 block">${s.email || 'Sin correo registrado'}</span>
                             </div>
                         </div>
-                        <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-lg">Estudiante</span>
+                        <span class="text-[10px] font-bold bg-sky-50 text-sky-700 px-2.5 py-1 rounded-lg">Estudiante</span>
                     </div>
                 `).join('');
             }
@@ -953,7 +990,7 @@
                 containerTutors.innerHTML = registeredTutorsList.map(t => `
                     <div class="p-3 bg-slate-50 rounded-2xl border border-slate-200/80 flex items-center justify-between">
                         <div class="flex items-center gap-3">
-                            <img src="${t.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=1e3a8a&color=fff&bold=true`}" class="w-9 h-9 rounded-xl object-cover border border-slate-200">
+                            <img src="${t.photo || `https://ui-avatars.com/api/?name=${encodeURIComponent(t.name)}&background=050b18&color=fff&bold=true`}" class="w-9 h-9 rounded-xl object-cover border border-slate-200">
                             <div>
                                 <span class="font-bold text-xs text-slate-900 block leading-tight">${t.name || 'Tutor'}</span>
                                 <span class="text-[10px] text-slate-500 block">${t.email || 'Sin correo registrado'}</span>
@@ -1026,7 +1063,6 @@
                 tutors = fetchedTutors;
             }
 
-            // Si el usuario actual es tutor, actualiza sus reseñas locales para la vista previa
             if (currentUser && currentUserRole === 'tutor') {
                 const myTutorRecord = tutors.find(t => t.uid === currentUser.uid || t.id === currentUser.uid);
                 if (myTutorRecord) {
@@ -1298,10 +1334,10 @@
             const btnStudent = document.getElementById('role-student');
             const btnTutor = document.getElementById('role-tutor');
             if(role === 'estudiante') {
-                btnStudent.className = "py-4 px-4 rounded-2xl border-2 font-extrabold text-sm transition border-blue-900 bg-blue-50 text-blue-900 shadow-sm";
+                btnStudent.className = "py-4 px-4 rounded-2xl border-2 font-extrabold text-sm transition border-[#050b18] bg-sky-50 text-[#050b18] shadow-sm";
                 btnTutor.className = "py-4 px-4 rounded-2xl border-2 font-extrabold text-sm transition border-slate-200 text-slate-500 hover:border-slate-300";
             } else {
-                btnTutor.className = "py-4 px-4 rounded-2xl border-2 font-extrabold text-sm transition border-blue-900 bg-blue-50 text-blue-900 shadow-sm";
+                btnTutor.className = "py-4 px-4 rounded-2xl border-2 font-extrabold text-sm transition border-[#050b18] bg-sky-50 text-[#050b18] shadow-sm";
                 btnStudent.className = "py-4 px-4 rounded-2xl border-2 font-extrabold text-sm transition border-slate-200 text-slate-500 hover:border-slate-300";
             }
         }
@@ -1407,10 +1443,10 @@
 
                 authContainer.innerHTML = `
                     <div class="flex items-center gap-3 bg-white px-4 py-2 rounded-2xl border border-slate-200 shadow-sm animate-fade-in">
-                        <img src="${user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || 'U')}&background=1e3a8a&color=fff&bold=true`}" class="w-9 h-9 rounded-xl object-cover border border-slate-200" alt="Perfil">
+                        <img src="${user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.displayName || 'U')}&background=050b18&color=fff&bold=true`}" class="w-9 h-9 rounded-xl object-cover border border-slate-200" alt="Perfil">
                         <div class="hidden sm:block text-right">
                             <span class="block text-xs font-bold text-slate-800 leading-tight">${user.displayName}</span>
-                            <span class="block text-[10px] text-blue-600 uppercase font-extrabold tracking-wider">${currentUserRole}</span>
+                            <span class="block text-[10px] text-sky-600 uppercase font-extrabold tracking-wider">${currentUserRole}</span>
                         </div>
                         <button onclick="logout()" class="bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold px-3 py-1.5 rounded-xl transition ml-2">Salir</button>
                     </div>
@@ -1421,7 +1457,7 @@
                 studentView.classList.remove('hidden');
 
                 authContainer.innerHTML = `
-                    <button onclick="openAuthModal()" class="bg-blue-900 hover:bg-blue-800 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md shadow-blue-900/10 flex items-center gap-2">
+                    <button onclick="openAuthModal()" class="bg-[#050b18] hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-md shadow-slate-900/10 flex items-center gap-2">
                         <i class="fa-brands fa-google"></i> Iniciar Sesión / Registrarse
                     </button>
                 `;
